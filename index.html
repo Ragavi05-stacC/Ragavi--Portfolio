@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ragavi C - Computer Science Engineering student, aspiring software engineer and AI enthusiast.">
+    <meta name="theme-color" content="#080611">
+    <title>Ragavi.C | Digital Universe</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: "#080611",
+                        purple: "#6D28D9",
+                        violet: "#30105E",
+                        gold: "#D4AF37",
+                        blue: "#38BDF8"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        display: ["Playfair Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080611;
+            color: #F8FAFC;
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #6D28D9;
+            color: white;
+        }
+
+        .royal-bg {
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(109, 40, 217, .25), transparent 40%),
+                radial-gradient(ellipse at 85% 70%, rgba(56, 189, 248, .10), transparent 35%),
+                #080611;
+        }
+
+        .gold-text {
+            background: linear-gradient(110deg, #fff4bd, #D4AF37, #fff0a8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .purple-text {
+            background: linear-gradient(90deg, #c4a5ff, #6D28D9, #38BDF8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, .045);
+            border: 1px solid rgba(212, 175, 55, .20);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .25);
+        }
+
+        .glow {
+            box-shadow: 0 0 25px rgba(109, 40, 217, .35),
+                0 0 60px rgba(109, 40, 217, .12);
+        }
+
+        .gradient-border {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            border-radius: inherit;
+            background: linear-gradient(120deg, #D4AF37, #6D28D9, #38BDF8, #D4AF37);
+            background-size: 300% 300%;
+            animation: borderFlow 6s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: .45;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .9;
+                transform: scale(1.15)
+            }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #D4AF37;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .5;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .orb {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #6D28D9;
+            filter: blur(120px);
+            opacity: .2;
+            pointer-events: none;
+            animation: pulseGlow 7s infinite;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #cbd5e1;
+            transition: .3s;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: #D4AF37
+        }
+
+        .nav-link:hover::after {
+            width: 100%
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #6D28D9, #4c1d95);
+            border: 1px solid rgba(212, 175, 55, .55);
+            transition: .3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(109, 40, 217, .6);
+        }
+
+        .btn-outline {
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            transition: .3s;
+        }
+
+        .btn-outline:hover {
+            background: #D4AF37;
+            color: #080611;
+            transform: translateY(-3px);
+        }
+
+        .skill-card,
+        .project-card,
+        .info-card {
+            transition: transform .35s, border-color .35s, box-shadow .35s;
+        }
+
+        .skill-card:hover,
+        .project-card:hover,
+        .info-card:hover {
+            transform: translateY(-9px);
+            border-color: #D4AF37;
+            box-shadow: 0 15px 40px rgba(109, 40, 217, .2);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .progress-fill {
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .chat-window {
+            transform: scale(.85) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            transform-origin: bottom right;
+        }
+
+        .chat-window.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #mouseGlow {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(109, 40, 217, .09);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .typing-cursor {
+            color: #D4AF37;
+            animation: pulseGlow .8s infinite;
+        }
+
+        @media(max-width:640px) {
+            .hero-title {
+                font-size: 3rem
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+
+            #mouseGlow,
+            .particle {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body class="royal-bg">
+
+    <div id="mouseGlow"></div>
+    <div id="particles"></div>
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#080611]/80 backdrop-blur-xl border-b border-white/10">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+            <a href="#home" class="font-display text-2xl gold-text font-bold">
+                Ragavi<span class="text-white">.C</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#education">Education</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+
+            <a href="#contact" class="hidden md:inline-flex btn-outline rounded-full px-5 py-2 text-sm">
+                Let's Connect
+            </a>
+
+            <button id="menuBtn" class="md:hidden text-white" aria-label="Open navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </nav>
+
+        <div id="mobileMenu" class="hidden md:hidden px-6 pb-5 space-y-4 bg-[#080611]">
+            <a href="#home" class="block">Home</a>
+            <a href="#about" class="block">About</a>
+            <a href="#skills" class="block">Skills</a>
+            <a href="#projects" class="block">Projects</a>
+            <a href="#education" class="block">Education</a>
+            <a href="#contact" class="block">Contact</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+
+            <div class="orb top-20 -left-20"></div>
+            <div class="orb bottom-0 right-0"></div>
+
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center relative z-10 w-full">
+
+                <div class="reveal">
+
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 mb-8 text-sm text-purple-200">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        Welcome to my digital universe
+                    </div>
+
+                    <p class="uppercase tracking-[.35em] text-gold text-xs mb-5">
+                        The future begins with imagination
+                    </p>
+
+                    <h1 class="font-display hero-title text-5xl sm:text-6xl lg:text-7xl leading-tight mb-6">
+                        Welcome to My <span class="gold-text">Digital Universe</span>
+                    </h1>
+
+                    <h2 class="text-3xl sm:text-4xl font-display mb-3">
+                        I'm <span class="gold-text">Ragavi.C</span>
+                    </h2>
+
+                    <p class="text-lg text-purple-200 mb-5 min-h-8">
+                        <span id="typing"></span><span class="typing-cursor">|</span>
+                    </p>
+
+                    <p class="text-slate-400 leading-8 max-w-xl mb-9">
+                        A Computer Science Engineering student exploring software development, artificial intelligence
+                        and creative technology. I love turning ideas into meaningful digital experiences.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+
+                        <a href="#about"
+                            class="btn-primary rounded-full px-7 py-3 font-semibold inline-flex items-center gap-2">
+                            Explore My World <i data-lucide="arrow-down" class="w-4"></i>
+                        </a>
+
+                        <a href="resume.pdf" download
+                            class="btn-outline rounded-full px-7 py-3 inline-flex items-center gap-2">
+                            Download Resume <i data-lucide="download" class="w-4"></i>
+                        </a>
+
+                        <a href="#contact"
+                            class="text-white border border-white/20 rounded-full px-7 py-3 hover:border-gold transition">
+                            Contact Me
+                        </a>
+
+                    </div>
+
+                    <div class="flex gap-5 mt-12 text-slate-400">
+                        <a href="https://github.com/Ragavi05-stacC" target="_blank" rel="noopener noreferrer">
+
+                            <a href="https://www.linkedin.com/in/ragavi-c-045095382" target="_blank"
+                                rel="noopener noreferrer">
+                                <a href="#contact" aria-label="Email" class="hover:text-gold"><i
+                                        data-lucide="mail"></i></a>
+                    </div>
+
+                </div>
+
+                <!-- YOUR ORIGINAL PROFILE PHOTO -->
+                <div class="relative flex justify-center reveal">
+
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-purple-700/20 blur-3xl"></div>
+
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-2 gradient-border floating">
+
+                        <div
+                            class="w-full h-full rounded-full bg-gradient-to-br from-purple-900 via-[#120a24] to-black border-4 border-[#D4AF37]/50 overflow-hidden">
+
+                            <!-- IMPORTANT: PUT YOUR PHOTO NAMED ragavi.jpg BESIDE index.html -->
+
+                            <img src="ragavi.png" alt="Ragavi - Developer" class="w-full h-full object-cover">
+                            <div style="display:none"
+                                class="w-full h-full items-center justify-center flex-col text-center">
+                                <i data-lucide="user-round" class="w-20 h-20 text-gold mb-3"></i>
+                                <p class="text-gold font-display text-2xl">Your Photo</p>
+                                <p class="text-xs text-slate-400 mt-2">Add ragavi.jpg to your folder</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-8 -left-2 sm:left-0 glass rounded-2xl p-4">
+                        <div class="text-gold text-2xl font-display">CSE</div>
+                        <div class="text-xs text-slate-400">Student</div>
+                    </div>
+
+                    <div class="absolute top-12 -right-2 sm:right-0 glass rounded-2xl p-4">
+                        <i data-lucide="sparkles" class="text-gold mb-1"></i>
+                        <div class="text-sm font-semibold">Creative Mind</div>
+                        <div class="text-xs text-slate-400">Future Innovator</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-28 relative">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center mb-16 reveal">
+                    <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">Discover My Story</p>
+                    <h2 class="font-display text-4xl sm:text-5xl">About <span class="gold-text">Me</span></h2>
+                    <p class="text-slate-400 mt-5">A little about the mind behind the code.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+
+                    <div class="glass rounded-3xl p-8 md:p-10 reveal">
+                        <i data-lucide="user-round" class="text-gold w-9 h-9 mb-6"></i>
+                        <h3 class="font-display text-2xl mb-4">Who Am I?</h3>
+                        <p class="text-slate-400 leading-8">
+                            I am Ragavi, a second-year Computer Science Engineering student interested in technology and
+                            innovation. I enjoy learning programming, building websites and exploring how intelligent
+                            systems can solve real-world problems.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+
+                        <div class="glass rounded-3xl p-6 info-card reveal">
+                            <i data-lucide="graduation-cap" class="text-gold w-8 h-8 mb-5"></i>
+                            <h3 class="font-semibold mb-2">Education</h3>
+                            <p class="text-sm text-slate-400">Computer Science Engineering</p>
+                            <p class="text-xs text-purple-300 mt-2">Second Year</p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-6 info-card reveal">
+                            <i data-lucide="brain-circuit" class="text-gold w-8 h-8 mb-5"></i>
+                            <h3 class="font-semibold mb-2">Interests</h3>
+                            <p class="text-sm text-slate-400">AI, Web Development and Software</p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-6 info-card reveal">
+                            <i data-lucide="target" class="text-gold w-8 h-8 mb-5"></i>
+                            <h3 class="font-semibold mb-2">Career Goal</h3>
+                            <p class="text-sm text-slate-400">Grow as a software engineer and build useful technology.
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-6 info-card reveal">
+                            <i data-lucide="lightbulb" class="text-gold w-8 h-8 mb-5"></i>
+                            <h3 class="font-semibold mb-2">My Mindset</h3>
+                            <p class="text-sm text-slate-400">Learn, experiment, create and improve.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="py-28 bg-white/[.015]">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center mb-16 reveal">
+                    <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">My Technical Arsenal</p>
+                    <h2 class="font-display text-4xl sm:text-5xl">Skills & <span class="gold-text">Technologies</span>
+                    </h2>
+                    <p class="text-slate-400 mt-5">Technologies I am learning and developing my skills in.</p>
+                </div>
+
+                <div id="skillsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-5"></div>
+                <p class="text-center text-xs text-slate-500 mt-8">Skill levels are editable self-assessments.</p>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="py-28">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center mb-16 reveal">
+                    <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">Selected Creation</p>
+                    <h2 class="font-display text-4xl sm:text-5xl">Featured <span class="gold-text">Project</span></h2>
+                    <p class="text-slate-400 mt-5">A project focused on connecting skills with opportunities.</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto glass rounded-[2rem] overflow-hidden project-card reveal">
+
+                    <div class="grid md:grid-cols-2">
+
+                        <div
+                            class="relative min-h-72 bg-gradient-to-br from-purple-900 via-[#1a0d35] to-black flex items-center justify-center p-8">
+
+                            <div class="absolute inset-0 opacity-20"
+                                style="background-image:radial-gradient(#D4AF37 1px,transparent 1px);background-size:22px 22px">
+                            </div>
+
+                            <div class="relative text-center">
+                                <div
+                                    class="w-28 h-28 mx-auto rounded-3xl border border-gold/50 bg-purple-800/40 flex items-center justify-center glow mb-6">
+                                    <i data-lucide="handshake" class="w-14 h-14 text-gold"></i>
+                                </div>
+                                <p class="font-display text-2xl gold-text">Opportunity Meets Talent</p>
+                                <p class="text-sm text-slate-300 mt-2">MSME × Apprentice</p>
+                            </div>
+                        </div>
+
+                        <div class="p-8 md:p-10">
+
+                            <span class="text-xs text-gold uppercase tracking-[.2em]">Web Development Project</span>
+
+                            <h3 class="font-display text-3xl mt-4 mb-5">MSME – Apprentice Matching Platform</h3>
+
+                            <p class="text-slate-400 leading-7 mb-6">
+                                A web-based platform concept designed to connect students with apprenticeship
+                                opportunities at Micro, Small and Medium Enterprises. It focuses on matching student
+                                skills with company requirements.
+                            </p>
+
+                            <h4 class="text-sm font-semibold text-white mb-3">Key Features</h4>
+
+                            <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                                <li>✦ Student skill profiles</li>
+                                <li>✦ Company dashboard concept</li>
+                                <li>✦ Skill-based opportunity matching</li>
+                                <li>✦ Apprenticeship application workflow</li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                <span
+                                    class="text-xs rounded-full bg-purple-900/60 px-3 py-2 text-purple-200">HTML</span>
+                                <span class="text-xs rounded-full bg-purple-900/60 px-3 py-2 text-purple-200">CSS</span>
+                                <span
+                                    class="text-xs rounded-full bg-purple-900/60 px-3 py-2 text-purple-200">JavaScript</span>
+                                <span
+                                    class="text-xs rounded-full bg-purple-900/60 px-3 py-2 text-purple-200">LocalStorage</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                    class="btn-primary rounded-full px-5 py-3 text-sm inline-flex items-center gap-2">
+                                    <i data-lucide="github" class="w-4"></i> GitHub
+                                </a>
+                                <a href="#contact" class="btn-outline rounded-full px-5 py-3 text-sm">Contact Me</a>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mt-4">Replace the GitHub link with your actual project
+                                repository.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="education" class="py-28 bg-white/[.015]">
+            <div class="max-w-5xl mx-auto px-6">
+
+
+
+
+                <!-- EDUCATION SECTION -->
+                <section id="education" class="py-20 bg-white/[.015]">
+                    <div class="max-w-5xl mx-auto px-6">
+
+                        <div class="text-center mb-12">
+                            <h2 class="font-display text-4xl sm:text-5xl">
+                                My <span class="gold-text">Education</span>
+                            </h2>
+                        </div>
+
+                        <div class="glass rounded-3xl p-8 border border-purple-500/30">
+                            <h3 class="text-2xl font-bold text-white">
+                                Bachelor of Engineering (B.E.)
+                            </h3>
+
+                            <p class="text-purple-300 text-lg mt-3">
+                                Computer Science and Engineering
+                            </p>
+
+                            <p class="text-gray-300 mt-2">
+                                K.S. Rangasamy College of Technology
+                            </p>
+
+                            <p class="text-gray-400 mt-2">2nd Year</p>
+
+                            <p class="mt-4 text-lg">
+                                CGPA:
+                                <span class="text-yellow-400 font-bold text-2xl">
+                                    8.3 / 10
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-7 mt-6">
+                            <h3 class="font-display text-2xl">Continuous Learning</h3>
+                            <p class="text-slate-400 text-sm mt-4">
+                                Exploring web technologies, Java, programming
+                                fundamentals, GitHub and AI concepts through
+                                practice and projects.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- CERTIFICATIONS SECTION -->
+                <section id="certifications" class="py-20 px-6">
+                    <div class="max-w-6xl mx-auto">
+
+                        <div class="text-center mb-12">
+                            <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">
+                                My Achievements
+                            </p>
+                            <h2 class="font-display text-4xl sm:text-5xl">
+                                My <span class="gold-text">Certifications</span>
+                            </h2>
+                            <p class="text-gray-400 mt-5">
+                                Learning, growing and building my skills.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                            <!-- YUVA AI -->
+                            <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                                <i data-lucide="brain-circuit" class="text-gold w-10 h-10 mb-5"></i>
+                                <h3 class="text-xl font-bold mb-3">YUVA AI for ALL</h3>
+                                <p class="text-gray-400 text-sm">
+                                    Artificial Intelligence learning certification.
+                                </p>
+                                <span class="inline-block mt-5 text-purple-300 text-sm">
+                                    AI Certification
+                                </span>
+                            </div>
+
+                            <!-- DIGITAL EDGE -->
+                            <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                                <i data-lucide="monitor" class="text-gold w-10 h-10 mb-5"></i>
+                                <h3 class="text-xl font-bold mb-3">Digital Edge 101</h3>
+                                <p class="text-gray-400 text-sm">
+                                    Digital skills and technology learning.
+                                </p>
+                                <span class="inline-block mt-5 text-purple-300 text-sm">
+                                    Digital Skills
+                                </span>
+                            </div>
+
+                            <!-- NPTEL -->
+                            <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                                <i data-lucide="graduation-cap" class="text-gold w-10 h-10 mb-5"></i>
+                                <h3 class="text-xl font-bold mb-3">NPTEL Certification</h3>
+                                <p class="text-gray-400 text-sm">
+                                    Online course certification from NPTEL.
+                                </p>
+                                <span class="inline-block mt-5 text-purple-300 text-sm">
+                                    Online Learning
+                                </span>
+                            </div>
+
+                            <!-- GUVI -->
+                            <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                                <i data-lucide="code" class="text-gold w-10 h-10 mb-5"></i>
+                                <h3 class="text-xl font-bold mb-3">GUVI Certification</h3>
+                                <p class="text-gray-400 text-sm">
+                                    Technical learning and skill development.
+                                </p>
+                                <span class="inline-block mt-5 text-purple-300 text-sm">
+                                    Technical Skills
+                                </span>
+
+                                <a href="https://www.guvi.in/250373771042215961652" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-lg bg-purple-600 text-white hover:bg-purple-500 transition">
+                                    View GUVI Profile
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- AI LAB -->
+                <section id="ai-lab" class="py-28 relative">
+                    <div class="orb top-10 right-0"></div>
+
+                    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+                        <div class="text-center mb-16 reveal">
+                            <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">Interactive Playground</p>
+                            <h2 class="font-display text-4xl sm:text-5xl">My <span class="gold-text">AI Lab</span></h2>
+                            <p class="text-slate-400 mt-5">Explore interactive portfolio demos running locally in your
+                                browser.
+                            </p>
+                            <span
+                                class="inline-block mt-4 text-xs text-blue-200 border border-blue-400/30 rounded-full px-4 py-2">Demo
+                                mode · No external AI API connected</span>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+
+                            <div class="glass rounded-3xl p-7 reveal">
+                                <i data-lucide="file-search" class="text-gold w-9 h-9 mb-5"></i>
+                                <h3 class="font-display text-2xl mb-3">AI Resume Analyzer</h3>
+                                <p class="text-sm text-slate-400 mb-5">Demo: checks your resume for selected technical
+                                    keywords.
+                                </p>
+                                <textarea id="resumeText" rows="4" placeholder="Paste your resume text here..."
+                                    class="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-gold"></textarea>
+                                <button onclick="analyzeResume()"
+                                    class="btn-primary rounded-full px-6 py-3 mt-4 text-sm">Analyze Resume</button>
+                                <div id="resumeResult" class="text-sm text-purple-200 mt-4"></div>
+                            </div>
+
+                            <div class="glass rounded-3xl p-7 reveal">
+                                <i data-lucide="route" class="text-gold w-9 h-9 mb-5"></i>
+                                <h3 class="font-display text-2xl mb-3">AI Career Roadmap Generator</h3>
+                                <p class="text-sm text-slate-400 mb-5">Demo: suggests a learning path based on your
+                                    interest.
+                                </p>
+                                <select id="careerChoice"
+                                    class="w-full bg-[#160e27] border border-white/10 rounded-xl p-4 text-sm outline-none">
+                                    <option value="web">Web Developer</option>
+                                    <option value="java">Java Developer</option>
+                                    <option value="ai">AI / ML Explorer</option>
+                                </select>
+                                <button onclick="generateRoadmap()"
+                                    class="btn-primary rounded-full px-6 py-3 mt-4 text-sm">Generate Roadmap</button>
+                                <div id="roadmapResult" class="text-sm text-purple-200 mt-4 leading-7"></div>
+                            </div>
+
+                            <div class="glass rounded-3xl p-7 reveal">
+                                <i data-lucide="lightbulb" class="text-gold w-9 h-9 mb-5"></i>
+                                <h3 class="font-display text-2xl mb-3">AI Project Recommendation</h3>
+                                <p class="text-sm text-slate-400 mb-5">Demo: recommends projects for your preferred
+                                    domain.</p>
+                                <select id="projectChoice"
+                                    class="w-full bg-[#160e27] border border-white/10 rounded-xl p-4 text-sm outline-none">
+                                    <option value="web">Web Development</option>
+                                    <option value="java">Java</option>
+                                    <option value="ai">Artificial Intelligence</option>
+                                </select>
+                                <button onclick="recommendProject()"
+                                    class="btn-primary rounded-full px-6 py-3 mt-4 text-sm">Recommend Project</button>
+                                <div id="projectResult" class="text-sm text-purple-200 mt-4"></div>
+                            </div>
+
+                            <div class="glass rounded-3xl p-7 reveal">
+                                <i data-lucide="messages-square" class="text-gold w-9 h-9 mb-5"></i>
+                                <h3 class="font-display text-2xl mb-3">Smart Contact Assistant</h3>
+                                <p class="text-sm text-slate-400 mb-5">Demo: creates a professional message template.
+                                </p>
+                                <input id="contactPurpose" type="text" placeholder="What would you like to discuss?"
+                                    class="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-gold">
+                                <button onclick="createContactMessage()"
+                                    class="btn-primary rounded-full px-6 py-3 mt-4 text-sm">Create Message</button>
+                                <div id="contactResult" class="text-sm text-purple-200 mt-4"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTACT -->
+                <section id="contact" class="py-28 bg-white/[.015]">
+                    <div class="max-w-6xl mx-auto px-6">
+
+                        <div class="text-center mb-16 reveal">
+                            <p class="text-gold uppercase tracking-[.3em] text-xs mb-3">Let's Create Something</p>
+                            <h2 class="font-display text-4xl sm:text-5xl">Get In <span class="gold-text">Touch</span>
+                            </h2>
+                            <p class="text-slate-400 mt-5">Have an opportunity, idea or collaboration in mind? Let's
+                                connect.
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-10">
+
+                            <div class="space-y-5 reveal">
+
+                                <div class="glass rounded-2xl p-6 flex gap-5 items-center">
+                                    <i data-lucide="mail" class="text-gold w-7 h-7"></i>
+                                    <div>
+                                        <p class="text-sm text-slate-400">Email</p>
+                                        <a href="mailto:yourmail@example.com"
+                                            class="hover:text-gold">ragavichinnasamy529@gmail.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="glass rounded-2xl p-6 flex gap-5 items-center">
+                                    <i data-lucide="github" class="text-gold w-7 h-7"></i>
+                                    <div>
+                                        <p class="text-sm text-slate-400">GitHub</p>
+
+                                        <a href="https://github.com/Ragavi05-stacC" target="_blank"
+                                            rel="noopener noreferrer" class="github-btn">
+                                            <i class="fab fa-github"></i>
+                                            Visit My GitHub
+                                        </a>
+
+                                    </div>
+                                </div>
+
+
+
+                                <div class="glass rounded-2xl p-6 flex gap-5 items-center">
+                                    <i data-lucide="linkedin" class="text-gold w-7 h-7"></i>
+                                    <div>
+                                        <p class="text-sm text-slate-400">LinkedIn</p>
+
+                                        <a href="https://www.linkedin.com/in/ragavi-c-045095382" target="_blank"
+                                            rel="noopener noreferrer" class="linkedin-btn">
+                                            <i class="fab fa-linkedin"></i>
+                                            LinkedIn
+                                        </a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <form id="contactForm" class="glass rounded-3xl p-8 space-y-5 reveal">
+
+                                <div>
+                                    <label for="name" class="text-sm text-slate-300 block mb-2">Your Name</label>
+                                    <input id="name" required type="text"
+                                        class="w-full bg-black/40 border border-white/10 rounded-xl p-4 outline-none focus:border-gold"
+                                        placeholder="Enter your name">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="text-sm text-slate-300 block mb-2">Your Email</label>
+                                    <input id="email" required type="email"
+                                        class="w-full bg-black/40 border border-white/10 rounded-xl p-4 outline-none focus:border-gold"
+                                        placeholder="Enter your email">
+                                </div>
+
+                                <div>
+                                    <label for="message" class="text-sm text-slate-300 block mb-2">Message</label>
+                                    <textarea id="message" required rows="4"
+                                        class="w-full bg-black/40 border border-white/10 rounded-xl p-4 outline-none focus:border-gold"
+                                        placeholder="Write your message..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn-primary w-full rounded-full py-4 font-semibold">
+                                    Prepare Email <i data-lucide="send" class="inline w-4 ml-2"></i>
+                                </button>
+
+                                <p class="text-xs text-slate-500">This form opens your email application. It does not
+                                    store or
+                                    send data to a server.</p>
+                                <p id="formStatus" role="status" class="text-sm text-purple-200"></p>
+
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gold/20 py-9">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-5">
+            <a href="#home" class="font-display text-2xl gold-text">Ragavi.C</a>
+            <p class="text-sm text-slate-400 text-center">Designed with Creativity, Built with Technology.</p>
+            <p class="text-xs text-slate-500">© <span id="year"></span> Ragavi.C</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING CHATBOT -->
+    <div class="fixed bottom-6 right-6 z-50">
+
+        <div id="chatWindow"
+            class="chat-window absolute bottom-20 right-0 w-[min(340px,calc(100vw-48px))] glass rounded-3xl overflow-hidden shadow-2xl">
+
+            <div class="bg-gradient-to-r from-purple-800 to-violet-950 p-5 flex justify-between items-center">
+                <div>
+                    <h3 class="font-semibold">Ragavi's AI Assistant</h3>
+                    <p class="text-xs text-purple-200">Interactive portfolio demo</p>
+                </div>
+                <button onclick="toggleChat()" aria-label="Close chat"><i data-lucide="x"></i></button>
+            </div>
+
+            <div id="chatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-purple-900/50 rounded-xl p-3">Hello! Welcome to Ragavi's portfolio. What would you like
+                    to know?</div>
+            </div>
+
+            <form id="chatForm" class="p-3 border-t border-white/10 flex gap-2">
+                <input id="chatInput" placeholder="Ask me something..."
+                    class="min-w-0 flex-1 bg-black/40 rounded-full px-4 py-3 text-sm outline-none">
+                <button class="btn-primary rounded-full w-11 flex items-center justify-center"
+                    aria-label="Send message"><i data-lucide="send" class="w-4"></i></button>
+            </form>
+
+        </div>
+
+        <button onclick="toggleChat()" aria-label="Open AI assistant"
+            class="w-16 h-16 rounded-full btn-primary glow flex items-center justify-center">
+            <i data-lucide="bot" class="w-7 h-7"></i>
+        </button>
+
+    </div>
+
+    <script>
+        // ICONS
+        lucide.createIcons();
+
+        // YEAR
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // MOBILE MENU
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.addEventListener("click", () => {
+            const isOpen = !mobileMenu.classList.contains("hidden");
+            mobileMenu.classList.toggle("hidden");
+            menuBtn.setAttribute("aria-expanded", String(!isOpen));
+            menuBtn.innerHTML = isOpen
+                ? '<i data-lucide="menu"></i>'
+                : '<i data-lucide="x"></i>';
+            lucide.createIcons();
+        });
+
+        mobileMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // TYPING EFFECT
+        const roles = [
+            "Future Software Engineer",
+            "AI Enthusiast",
+            "Creative Developer",
+            "Technology Explorer"
+        ];
+
+        const typingElement = document.getElementById("typing");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduceMotion) {
+            typingElement.textContent = roles[0];
+        } else {
+            let roleIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+
+            function typeRole() {
+                const current = roles[roleIndex];
+                typingElement.textContent = current.substring(0, charIndex);
+
+                if (!deleting && charIndex < current.length) {
+                    charIndex++;
+                    setTimeout(typeRole, 85);
+                } else if (deleting && charIndex > 0) {
+                    charIndex--;
+                    setTimeout(typeRole, 40);
+                } else {
+                    deleting = !deleting;
+                    if (!deleting) roleIndex = (roleIndex + 1) % roles.length;
+                    setTimeout(typeRole, deleting ? 1200 : 300);
+                }
+            }
+
+            typeRole();
+        }
+
+        // FLOATING PARTICLES
+        if (!reduceMotion) {
+            const particleContainer = document.getElementById("particles");
+
+            for (let i = 0; i < 35; i++) {
+                const particle = document.createElement("div");
+                particle.className = "particle";
+                particle.style.left = Math.random() * 100 + "vw";
+                particle.style.top = Math.random() * 100 + "vh";
+                particle.style.animationDelay = Math.random() * 5 + "s";
+                particle.style.opacity = Math.random() * .6;
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        // MOUSE GLOW
+        if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+            const glow = document.getElementById("mouseGlow");
+
+            document.addEventListener("mousemove", event => {
+                glow.style.left = event.clientX + "px";
+                glow.style.top = event.clientY + "px";
+            });
+        } else {
+            document.getElementById("mouseGlow").style.display = "none";
+        }
+
+        // SCROLL REVEAL
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        // SKILLS
+        const skills = [
+            { name: "C", level: 65, icon: "code" },
+            { name: "Java", level: 60, icon: "coffee" },
+            { name: "HTML", level: 50, icon: "file-code" },
+            { name: "CSS", level: 50, icon: "palette" },
+            { name: "JavaScript", level: 60, icon: "braces" },
+            { name: "Data Structures", level: 65, icon: "github" }
+        ];
+
+        const skillsGrid = document.getElementById("skillsGrid");
+
+        skills.forEach(skill => {
+            const card = document.createElement("div");
+            card.className = "skill-card glass rounded-2xl p-6 reveal";
+
+            card.innerHTML = `
+    <div class="flex items-center justify-between mb-5">
+      <i data-lucide="${skill.icon}" class="w-8 h-8 text-gold"></i>
+      <span class="text-xs text-purple-200">${skill.level}%</span>
+    </div>
+    <h3 class="font-semibold text-lg mb-4">${skill.name}</h3>
+    <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+      <div class="progress-fill h-full bg-gradient-to-r from-purple-600 to-yellow-400 rounded-full" data-width="${skill.level}%"></div>
+    </div>`;
+
+            skillsGrid.appendChild(card);
+            revealObserver.observe(card);
+        });
+
+        lucide.createIcons();
+
+        // SKILL PROGRESS
+        const progressObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.dataset.width;
+                    progressObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: .5 });
+
+        document.querySelectorAll(".progress-fill").forEach(bar => {
+            progressObserver.observe(bar);
+        });
+
+        // RESUME ANALYZER DEMO
+        function analyzeResume() {
+            const text = document.getElementById("resumeText").value.toLowerCase();
+            const result = document.getElementById("resumeResult");
+
+            if (!text.trim()) {
+                result.textContent = "Please paste your resume text first.";
+                return;
+            }
+
+            const keywords = ["java", "html", "css", "javascript", "git", "github", "project", "teamwork"];
+            const found = keywords.filter(word => {
+                const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                return new RegExp("\\b" + escaped + "\\b", "i").test(text);
+            });
+
+            result.innerHTML = `
+    <p class="font-semibold mb-2">Demo analysis completed.</p>
+    <p>Keywords found: ${found.length} / ${keywords.length}</p>
+    <p class="mt-2">Detected: ${found.length ? found.join(", ") : "No matching keywords found."}</p>
+    <p class="mt-2 text-xs text-slate-400">This is a keyword check, not an AI evaluation or hiring score.</p>`;
+        }
+
+        // CAREER ROADMAP
+        function generateRoadmap() {
+            const choice = document.getElementById("careerChoice").value;
+
+            const paths = {
+                web: ["HTML, CSS and JavaScript", "Responsive website development", "Git and GitHub", "Build and deploy projects"],
+                java: ["Java fundamentals", "OOP and collections", "Data structures and algorithms", "Build a Java application"],
+                ai: ["Python fundamentals", "Mathematics and data handling", "Machine learning basics", "Build a beginner AI project"]
+            };
+
+            document.getElementById("roadmapResult").innerHTML =
+                "<strong>Your suggested learning path:</strong><br>" +
+                paths[choice].map((step, i) => `${i + 1}. ${step}`).join("<br>");
+        }
+
+        // PROJECT RECOMMENDATION
+        function recommendProject() {
+            const choice = document.getElementById("projectChoice").value;
+
+            const projects = {
+                web: "Personal expense tracker with charts and local storage.",
+                java: "Student management system with Java and OOP.",
+                ai: "Beginner study assistant using a machine learning or AI API."
+            };
+
+            document.getElementById("projectResult").textContent = projects[choice];
+        }
+
+        // SMART CONTACT ASSISTANT
+        function createContactMessage() {
+            const purpose = document.getElementById("contactPurpose").value.trim();
+            const result = document.getElementById("contactResult");
+
+            if (!purpose) {
+                result.textContent = "Please enter a topic first.";
+                return;
+            }
+
+            result.textContent =
+                "Hello Ragavi, I would like to connect with you regarding " +
+                purpose + ". I would be happy to discuss this further.";
+        }
+
+        // CONTACT FORM
+        document.getElementById("contactForm").addEventListener("submit", event => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            const recipient = "yourmail@example.com";
+            const subject = encodeURIComponent("Portfolio enquiry from " + name);
+            const body = encodeURIComponent(
+                "Name: " + name + "\nEmail: " + email + "\n\n" + message
+            );
+
+            document.getElementById("formStatus").textContent =
+                "Opening your email application...";
+
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        });
+
+        // CHATBOT
+        function toggleChat() {
+            document.getElementById("chatWindow").classList.toggle("open");
+        }
+
+        function addChatMessage(message, sender) {
+            const messages = document.getElementById("chatMessages");
+            const bubble = document.createElement("div");
+
+            bubble.className = sender === "user"
+                ? "bg-purple-700/60 rounded-xl p-3 ml-8 text-right"
+                : "bg-white/10 rounded-xl p-3 mr-8";
+
+            bubble.textContent = message;
+            messages.appendChild(bubble);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function getBotReply(message) {
+            const text = message.toLowerCase();
+
+            if (text.includes("skill")) {
+                return "Ragavi is learning C, Java, HTML, CSS, JavaScript and Git & GitHub.";
+            }
+
+            if (text.includes("project")) {
+                return "The featured project is the MSME–Apprentice Matching Platform, designed to match student skills with apprenticeship opportunities.";
+            }
+
+            if (text.includes("education") || text.includes("study")) {
+                return "Ragavi is a second-year Computer Science Engineering student.";
+            }
+
+            if (text.includes("contact") || text.includes("email")) {
+                return "You can use the contact section to prepare an email message.";
+            }
+
+            if (text.includes("ai")) {
+                return "Ragavi is interested in artificial intelligence and exploring AI-powered applications.";
+            }
+
+            return "Thanks for visiting! Ask me about Ragavi's skills, education, project or contact details.";
+        }
+
+        document.getElementById("chatForm").addEventListener("submit", event => {
+            event.preventDefault();
+
+            const input = document.getElementById("chatInput");
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addChatMessage(message, "user");
+            input.value = "";
+
+            setTimeout(() => {
+                addChatMessage(getBotReply(message), "bot");
+            }, reduceMotion ? 0 : 400);
+        });
+    </script>
+
+</body>
+
+</html>
